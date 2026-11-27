@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-cream: #FAF8F4;
+    --bg-parchment: #F2EFE9;
+    --bg-stone: #E7E2D8;
+    --forest-900: #142E22;
+    --forest-800: #1B3B2B;
+    --olive-700: #4E5B46;
+    --olive-500: #6E7B63;
+    --olive-100: #E8ECE2;
+    --warm-accent: #B86A3C;
+    --sand-accent: #D9C398;
+    --charcoal: #1C1F1D;
+    --charcoal-muted: #555C57;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FAF8F4;
+    color: #1C1F1D;
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Subtle editorial motion */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.skeleton-shimmer {
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+/* Editorial drop cap for destination stories */
+.editorial-dropcap::first-letter {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  float: left;
+  font-size: 3.5rem;
+  line-height: 0.85;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  font-weight: 600;
+  color: #1B3B2B;
+}
+
+/* Custom Leaflet pin overrides */
+.go-beyond-marker {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  background: #FAF8F4;
+  color: #1C1F1D;
+  box-shadow: 0 12px 32px rgba(20, 46, 34, 0.16);
+  border: 1px solid #E4DFD5;
+}
+
+.leaflet-popup-tip {
+  background: #FAF8F4;
+}
+
+/* Hide scrollbars cleanly for horizontal editorial strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
